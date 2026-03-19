@@ -1,0 +1,14 @@
+{
+  "name": "todo-plus-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A personalized todo tracker for AI course work and projects",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.1"
+  }
+}
