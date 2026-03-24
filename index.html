@@ -505,74 +505,6 @@
       box-shadow: 0 0 16px var(--glow-cyan);
     }
 
-    /* ── Floating quick-add button ── */
-    .fab {
-      position: fixed; bottom: 2rem; right: 2rem; z-index: 100;
-      width: 56px; height: 56px; border-radius: 50%; border: none;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #fff; font-size: 1.6rem; cursor: pointer;
-      display: grid; place-items: center;
-      box-shadow: 0 4px 24px rgba(0,240,255,.3), 0 0 40px rgba(77,124,255,.15);
-      transition: all .3s cubic-bezier(.34,1.56,.64,1);
-    }
-    .fab:hover { transform: scale(1.1) rotate(90deg); box-shadow: 0 6px 30px rgba(0,240,255,.4); }
-    .fab:active { transform: scale(.95); }
-    .fab.open { transform: rotate(45deg); background: linear-gradient(135deg, var(--pink), var(--purple)); }
-    .fab.open:hover { transform: rotate(45deg) scale(1.1); }
-
-    .quick-add-overlay {
-      position: fixed; bottom: 6rem; right: 1.5rem; z-index: 99;
-      width: min(380px, calc(100vw - 2rem));
-      background: var(--surface-solid); border: 1px solid var(--border-glow);
-      border-radius: 18px; padding: 1rem;
-      box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(0,240,255,.08);
-      animation: quickAddIn .25s cubic-bezier(.34,1.56,.64,1);
-      display: none;
-    }
-    .quick-add-overlay.visible { display: block; }
-    @keyframes quickAddIn { from { opacity:0; transform: translateY(12px) scale(.92); } to { opacity:1; transform: translateY(0) scale(1); } }
-
-    .quick-add-overlay input[type="text"] {
-      width: 100%; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 10px; color: var(--text); font-family: var(--font);
-      font-size: .9rem; padding: .6rem .85rem; outline: none;
-      transition: all .2s;
-    }
-    .quick-add-overlay input[type="text"]:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--glow-cyan); }
-    .quick-add-hint { font-size: .65rem; color: var(--text-muted); margin-top: .35rem; }
-    .quick-add-hint kbd { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: .1rem .3rem; font-family: var(--mono); font-size: .58rem; }
-
-    /* ── Inbox accent ── */
-    .section-panel[data-section="inbox"] .section-icon { background: rgba(77,124,255,.12); }
-    .section-panel[data-section="inbox"] .section-header-text h2 { color: var(--blue); }
-    .section-panel[data-section="inbox"] .section-badge { background: rgba(77,124,255,.15); color: var(--blue); }
-    .section-panel[data-section="inbox"] .task-item::before { background: var(--blue); }
-    .section-panel[data-section="inbox"] .subsection-header h3 { color: var(--blue); }
-
-    .move-btn {
-      background: none; border: 1px solid var(--border); border-radius: 6px;
-      color: var(--text-muted); cursor: pointer; padding: .2rem .35rem;
-      opacity: 0; transition: all .25s; flex-shrink: 0; font-size: .65rem;
-    }
-    .task-item:hover .move-btn { opacity: .6; }
-    .move-btn:hover { opacity: 1 !important; border-color: var(--blue); color: var(--blue); }
-
-    .move-menu {
-      position: absolute; right: 0; top: 100%; z-index: 50;
-      background: var(--surface-solid); border: 1px solid var(--border-glow);
-      border-radius: 10px; padding: .3rem; min-width: 180px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.4);
-      animation: editFadeIn .15s ease;
-    }
-    .move-menu button {
-      display: block; width: 100%; text-align: left;
-      background: none; border: none; color: var(--text);
-      font-family: var(--font); font-size: .75rem; font-weight: 500;
-      padding: .4rem .6rem; border-radius: 7px; cursor: pointer;
-      transition: all .15s;
-    }
-    .move-menu button:hover { background: var(--surface-hover); color: var(--cyan); }
-
     /* ── Subtasks ── */
     .subtasks-toggle {
       background: none; border: none; cursor: pointer;
@@ -752,53 +684,12 @@
       text-shadow: 0 0 8px var(--glow-cyan);
     }
 
-    /* ── Pomodoro ── */
-    .pomo-bar {
-      max-width: 1200px; margin: 0 auto 1.5rem;
-      display: flex; align-items: center; gap: .75rem;
-      background: var(--surface); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: .65rem 1.1rem;
-      transition: border-color var(--transition);
-    }
-
-    .pomo-bar:hover { border-color: var(--border-glow); }
-
-    .pomo-icon { font-size: 1.2rem; }
-
-    .pomo-time {
-      font-family: var(--mono); font-size: 1.4rem; font-weight: 700;
-      min-width: 70px; color: var(--text);
-      transition: color .3s;
-    }
-
-    .pomo-bar.on-break .pomo-time { color: var(--green); }
-    .pomo-bar.running .pomo-time { color: var(--cyan); }
-
-    .pomo-label {
-      font-size: .72rem; font-weight: 600; color: var(--text-muted);
-      text-transform: uppercase; letter-spacing: 1px;
-      flex: 1;
-    }
-
-    .pomo-btn {
-      background: none; border: 1px solid var(--border); border-radius: 8px;
-      color: var(--text-muted); cursor: pointer; padding: .35rem .7rem;
-      font-family: var(--font); font-size: .72rem; font-weight: 600;
-      transition: all .2s;
-    }
-
-    .pomo-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .pomo-btn.active { background: var(--glow-cyan); border-color: var(--cyan); color: var(--cyan); }
-
     /* ── Section panels ── */
     .sections-container {
       max-width: 1200px; margin: 0 auto;
       display: grid; grid-template-columns: repeat(2, 1fr);
       gap: 1.25rem; align-items: start;
     }
-
-    .section-panel[data-section="inbox"] { grid-column: 1 / -1; }
 
     .section-panel {
       border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
@@ -1061,7 +952,7 @@
     /* ── Responsive ── */
     @media (hover: none) {
       .cursor-glow { display: none !important; }
-      .task-item .delete-btn, .note-item .delete-btn, .task-item .edit-btn, .note-item .edit-btn, .task-item .cal-link-btn, .task-item .move-btn { opacity: .5; }
+      .task-item .delete-btn, .note-item .delete-btn, .task-item .edit-btn, .note-item .edit-btn, .task-item .cal-link-btn { opacity: .5; }
       .task-item:hover, .note-item:hover, .stat-card:hover { transform: none; }
       .subtask-item .subtask-del { opacity: .4; }
       .detail-notes-list li .detail-note-del { opacity: .4; }
@@ -1069,7 +960,7 @@
 
     @media (max-width: 900px) {
       .sections-container { grid-template-columns: 1fr; max-width: 640px; }
-      .top-bar, .hero, .stats-bar, .progress-bar-wrap, .streak-bar, .week-view, .pomo-bar, .footer { max-width: 640px; }
+      .top-bar, .hero, .stats-bar, .progress-bar-wrap, .streak-bar, .week-view, .footer { max-width: 640px; }
     }
 
     @media (max-width: 640px) {
@@ -1085,12 +976,10 @@
       .stat-card .label { font-size: .58rem; letter-spacing: 1px; }
       .stat-card .value { font-size: 1.15rem; }
       .progress-bar-wrap { margin-bottom: .8rem; }
-      .pomo-bar { padding: .5rem .8rem; gap: .5rem; flex-wrap: wrap; }
       .week-view { padding: .6rem; }
       .week-grid { min-width: 540px; gap: .25rem; }
       .week-day { min-height: 55px; padding: .3rem; }
       .streak-bar { padding: .5rem .8rem; }
-      .pomo-time { font-size: 1.1rem; }
       .section-panel { border-radius: 14px; }
       .section-header { padding: .8rem .9rem; gap: .5rem; }
       .section-header::after { left: .9rem; right: .9rem; }
@@ -1101,10 +990,8 @@
       .checkbox { width: 26px; height: 26px; border-radius: 7px; }
       .task-text { font-size: .82rem; }
       .task-type-tag { display: none; }
-      .delete-btn, .edit-btn, .cal-link-btn, .move-btn { opacity: .4 !important; padding: .35rem; }
+      .delete-btn, .edit-btn, .cal-link-btn { opacity: .4 !important; padding: .35rem; }
       .gcal-btn .gcal-label { display: none; }
-      .fab { bottom: 1.2rem; right: 1.2rem; width: 50px; height: 50px; font-size: 1.4rem; }
-      .quick-add-overlay { bottom: 5rem; right: 1rem; }
       .inline-add input[type="time"] { width: 100%; }
       .note-item { padding: .5rem .65rem; gap: .45rem; }
       .hype-banner { bottom: 1rem; width: 94%; }
@@ -1178,25 +1065,11 @@
       <div class="week-grid" id="week-grid"></div>
     </div>
 
-    <div class="pomo-bar" id="pomo-bar">
-      <span class="pomo-icon">&#x1F345;</span>
-      <span class="pomo-time" id="pomo-time">25:00</span>
-      <span class="pomo-label" id="pomo-label">Pomodoro</span>
-      <button class="pomo-btn" id="pomo-start">Start</button>
-      <button class="pomo-btn" id="pomo-reset">Reset</button>
-    </div>
-
     <div class="sections-container" id="sections-container"></div>
 
     <footer class="footer">
       <p>TODO<span>++</span> &mdash; crafted for your AI course journey</p>
     </footer>
-  </div>
-
-  <button class="fab" id="fab" title="Quick add (press N)">+</button>
-  <div class="quick-add-overlay" id="quick-add">
-    <input type="text" id="quick-add-input" placeholder="Capture a thought..." autocomplete="off">
-    <div class="quick-add-hint"><kbd>Enter</kbd> to add to Inbox &middot; <kbd>Esc</kbd> to close</div>
   </div>
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -1209,12 +1082,6 @@
     const THEME_KEY = 'ai-todo-theme';
 
     const SECTIONS = [
-      {
-        id: 'inbox', name: 'Inbox', icon: '\u{1F4E5}',
-        subsections: [
-          { id: 'inbox-items', name: 'Captured Items', icon: '\u{26A1}', tagLabel: 'inbox', tagColor: 'var(--blue)', type: 'todo' },
-        ]
-      },
       {
         id: 'ai-course', name: 'AI Course', icon: '\u{1F9E0}',
         subsections: [
@@ -1231,13 +1098,6 @@
         ]
       }
     ];
-
-    const MOVE_TARGETS = [];
-    SECTIONS.forEach(s => {
-      s.subsections.filter(ss => ss.type === 'todo').forEach(ss => {
-        MOVE_TARGETS.push({ sectionId: s.id, subsectionId: ss.id, label: s.name + ' \u203A ' + ss.name });
-      });
-    });
 
     let tasks = [];
 
@@ -1354,60 +1214,6 @@
       clearTimeout(hypeTimeout);
       hypeTimeout = setTimeout(() => { hypeBanner.innerHTML = ''; }, 4000);
     }
-
-    /* ── Pomodoro ── */
-    let pomoSeconds = 25 * 60;
-    let pomoInterval = null;
-    let pomoIsBreak = false;
-    const pomoBar   = document.getElementById('pomo-bar');
-    const pomoTime  = document.getElementById('pomo-time');
-    const pomoLabel = document.getElementById('pomo-label');
-    const pomoStart = document.getElementById('pomo-start');
-    const pomoReset = document.getElementById('pomo-reset');
-
-    function formatTime(s) {
-      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-    }
-
-    function updatePomoDisplay() {
-      pomoTime.textContent = formatTime(pomoSeconds);
-      pomoBar.classList.toggle('on-break', pomoIsBreak);
-      pomoBar.classList.toggle('running', !!pomoInterval);
-      pomoLabel.textContent = pomoIsBreak ? 'Break' : 'Pomodoro';
-      pomoStart.textContent = pomoInterval ? 'Pause' : 'Start';
-      pomoStart.classList.toggle('active', !!pomoInterval);
-    }
-
-    pomoStart.addEventListener('click', () => {
-      if (pomoInterval) {
-        clearInterval(pomoInterval);
-        pomoInterval = null;
-      } else {
-        pomoInterval = setInterval(() => {
-          pomoSeconds--;
-          if (pomoSeconds <= 0) {
-            clearInterval(pomoInterval);
-            pomoInterval = null;
-            pomoIsBreak = !pomoIsBreak;
-            pomoSeconds = pomoIsBreak ? 5 * 60 : 25 * 60;
-            launchConfetti();
-            showHype();
-          }
-          updatePomoDisplay();
-        }, 1000);
-      }
-      updatePomoDisplay();
-    });
-
-    pomoReset.addEventListener('click', () => {
-      clearInterval(pomoInterval);
-      pomoInterval = null;
-      pomoIsBreak = false;
-      pomoSeconds = 25 * 60;
-      updatePomoDisplay();
-    });
-
-    updatePomoDisplay();
 
     /* ── Google Calendar ── */
     const GCAL_KEY = 'ai-todo-gcal';
@@ -2044,9 +1850,6 @@
               const subs = subtasksCache[task.id] || [];
               const subsDone = subs.filter(s => s.done).length;
               const subsToggle = '<button class="subtasks-toggle" data-id="' + task.id + '"><span class="chevron">\u25B6</span> ' + subsDone + '/' + subs.length + ' steps</button>';
-              const moveBtnHtml = section.id === 'inbox'
-                ? '<button class="move-btn" data-id="' + task.id + '" title="Move to section">\u279C</button>'
-                : '';
               return '<li class="task-item' + (task.done ? ' done' : '') + (task.priority === 'urgent' ? ' urgent' : '') + '" style="animation-delay:' + (i * 40) + 'ms" data-id="' + task.id + '">' +
                 '<span class="urgent-dot"></span>' +
                 '<div class="checkbox" data-id="' + task.id + '"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>' +
@@ -2067,7 +1870,6 @@
                 '</div>' +
                 '<span class="task-type-tag" style="background:' + sub.tagColor + '20;color:' + sub.tagColor + ';">' + sub.tagLabel + '</span>' +
                 calBtnHtml +
-                moveBtnHtml +
                 '<button class="edit-btn" data-id="' + task.id + '" title="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
                 '<button class="delete-btn" data-id="' + task.id + '" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
               '</li>';
@@ -2429,37 +2231,6 @@
         });
       });
 
-      /* ── Move button (inbox) ── */
-      document.querySelectorAll('.move-btn').forEach(btn => {
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          const existing = document.querySelector('.move-menu');
-          if (existing) existing.remove();
-          const li = btn.closest('.task-item');
-          const taskId = btn.dataset.id;
-          const menu = document.createElement('div');
-          menu.className = 'move-menu';
-          MOVE_TARGETS.filter(m => !(m.sectionId === 'inbox' && m.subsectionId === 'inbox-items')).forEach(m => {
-            const b = document.createElement('button');
-            b.textContent = m.label;
-            b.addEventListener('click', async () => {
-              const task = tasks.find(t => t.id === taskId);
-              if (!task) return;
-              task.sectionId = m.sectionId;
-              task.subsectionId = m.subsectionId;
-              await dbUpdate(task);
-              menu.remove();
-              render();
-            });
-            menu.appendChild(b);
-          });
-          li.style.position = 'relative';
-          li.appendChild(menu);
-          const closeMenu = (ev) => { if (!menu.contains(ev.target)) { menu.remove(); document.removeEventListener('click', closeMenu); } };
-          setTimeout(() => document.addEventListener('click', closeMenu), 0);
-        });
-      });
-
       /* ── Detail panel trigger ── */
       document.querySelectorAll('.detail-trigger').forEach(el => {
         el.addEventListener('click', e => {
@@ -2657,53 +2428,11 @@
       if (p) p.remove();
     }
 
-    /* ── Floating quick-add ── */
-    const fab = document.getElementById('fab');
-    const quickAdd = document.getElementById('quick-add');
-    const quickAddInput = document.getElementById('quick-add-input');
-
-    function toggleQuickAdd() {
-      const opening = !quickAdd.classList.contains('visible');
-      quickAdd.classList.toggle('visible');
-      fab.classList.toggle('open');
-      if (opening) {
-        quickAddInput.value = '';
-        quickAddInput.focus();
-      }
-    }
-
-    fab.addEventListener('click', toggleQuickAdd);
-
-    quickAddInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        const text = quickAddInput.value.trim();
-        if (!text) return;
-        const item = { id: uid(), text, sectionId: 'inbox', subsectionId: 'inbox-items', done: false, created: Date.now() };
-        tasks.push(item);
-        dbInsert(item);
-        recordActivity();
-        quickAddInput.value = '';
-        render();
-        showHype();
-      }
-      if (e.key === 'Escape') {
-        quickAdd.classList.remove('visible');
-        fab.classList.remove('open');
-      }
-    });
-
     /* ── Keyboard shortcuts ── */
     document.addEventListener('keydown', e => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable) return;
-      if (e.key === 'n' || e.key === 'N') {
-        e.preventDefault();
-        toggleQuickAdd();
-      }
       if (e.key === 'Escape') {
         closeDetailPanel();
-        quickAdd.classList.remove('visible');
-        fab.classList.remove('open');
       }
     });
 
@@ -2717,18 +2446,6 @@
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
 
-    (function handleSharedContent() {
-      const params = new URLSearchParams(location.search);
-      if (!params.has('shared')) return;
-      const text = params.get('text') || params.get('title') || params.get('url') || '';
-      if (text) {
-        const task = { id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), text: text.trim(), sectionId: 'inbox', subsectionId: 'inbox-items', done: false, priority: 'normal', due: '', timeStart: '', timeEnd: '', gcalEventId: '' };
-        tasks.push(task);
-        dbInsert(task);
-        render();
-      }
-      history.replaceState(null, '', '/');
-    })();
   </script>
 </body>
 </html>
