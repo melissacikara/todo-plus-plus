@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "canvas": "^3.2.2",
     "vite": "^8.0.1"
   }
 }
