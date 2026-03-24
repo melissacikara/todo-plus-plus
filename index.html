@@ -947,9 +947,13 @@
   </div>
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script>
-    const STORAGE_KEY = 'ai-course-todos-v3';
-    const THEME_KEY   = 'ai-todo-theme';
+    const SUPABASE_URL = 'https://afrizvisqxhxyupffqiv.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFmcml6dmlzcXhoeHl1cGZmcWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODg2MDcsImV4cCI6MjA4OTk2NDYwN30.BsCioe8Y1UsMZnqUbFEw-YuYlNRsuyVwNqVSoIMrkSk';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const THEME_KEY = 'ai-todo-theme';
 
     const SECTIONS = [
       {
@@ -969,12 +973,7 @@
       }
     ];
 
-    /* Migrate from v2 key if exists */
-    if (!localStorage.getItem(STORAGE_KEY) && localStorage.getItem('ai-course-todos-v2')) {
-      localStorage.setItem(STORAGE_KEY, localStorage.getItem('ai-course-todos-v2'));
-    }
-
-    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let tasks = [];
 
     const container  = document.getElementById('sections-container');
     const hypeBanner = document.getElementById('hype-banner');
@@ -1310,7 +1309,7 @@
         if (res.ok) {
           const data = await res.json();
           task.gcalEventId = data.id;
-          save();
+          dbUpdate(task);
         } else if (res.status === 401) {
           handleGcalExpired();
         }
@@ -1359,7 +1358,7 @@
         });
         if (res.ok || res.status === 404 || res.status === 410) {
           delete task.gcalEventId;
-          save();
+          dbUpdate(task);
         }
         if (res.status === 401) handleGcalExpired();
       } catch (e) { console.warn('GCal delete failed:', e); }
@@ -1503,8 +1502,63 @@
     }
 
     /* ── Helpers ── */
-    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
     function uid()  { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+    /* ── Supabase data layer ── */
+    function taskToRow(t) {
+      return {
+        id: t.id, text: t.text,
+        section_id: t.sectionId, subsection_id: t.subsectionId,
+        done: t.done, priority: t.priority || null,
+        due: t.due || null, time_start: t.timeStart || null,
+        time_end: t.timeEnd || null, gcal_event_id: t.gcalEventId || null,
+        created_at: t.created || Date.now()
+      };
+    }
+
+    function rowToTask(r) {
+      const t = {
+        id: r.id, text: r.text,
+        sectionId: r.section_id, subsectionId: r.subsection_id,
+        done: r.done, created: r.created_at
+      };
+      if (r.priority) t.priority = r.priority;
+      if (r.due) t.due = r.due;
+      if (r.time_start) t.timeStart = r.time_start;
+      if (r.time_end) t.timeEnd = r.time_end;
+      if (r.gcal_event_id) t.gcalEventId = r.gcal_event_id;
+      return t;
+    }
+
+    async function dbLoad() {
+      const { data, error } = await supabase.from('tasks').select('*').order('created_at', { ascending: true });
+      if (error) { console.error('DB load failed:', error); return; }
+      tasks = data.map(rowToTask);
+      render();
+    }
+
+    async function dbInsert(task) {
+      const { error } = await supabase.from('tasks').insert(taskToRow(task));
+      if (error) console.error('DB insert failed:', error);
+    }
+
+    async function dbUpdate(task) {
+      const { error } = await supabase.from('tasks').update(taskToRow(task)).eq('id', task.id);
+      if (error) console.error('DB update failed:', error);
+    }
+
+    async function dbDelete(id) {
+      const { error } = await supabase.from('tasks').delete().eq('id', id);
+      if (error) console.error('DB delete failed:', error);
+    }
+
+    async function dbDeleteWhere(filterFn) {
+      const toDelete = tasks.filter(filterFn);
+      if (toDelete.length === 0) return;
+      const ids = toDelete.map(t => t.id);
+      const { error } = await supabase.from('tasks').delete().in('id', ids);
+      if (error) console.error('DB bulk delete failed:', error);
+    }
 
     function escapeHtml(str) {
       const d = document.createElement('div');
@@ -1533,10 +1587,12 @@
     }
 
     /* ── Clear completed ── */
-    document.getElementById('clear-all-btn').addEventListener('click', () => {
-      const before = tasks.length;
+    document.getElementById('clear-all-btn').addEventListener('click', async () => {
+      const done = tasks.filter(t => t.done);
+      if (done.length === 0) return;
+      await dbDeleteWhere(t => t.done);
       tasks = tasks.filter(t => !t.done);
-      if (tasks.length < before) { save(); render(); }
+      render();
     });
 
     /* ── Stats ── */
@@ -1747,7 +1803,7 @@
           if (task.due && hadGcalId) gcalUpdateEvent(task);
           else if (task.due && isGcalConnected()) gcalCreateEvent(task);
         }
-        save(); render();
+        dbUpdate(task); render();
       }
 
       li.querySelector('.edit-save-btn').addEventListener('click', doSave);
@@ -1807,7 +1863,7 @@
           }
 
           tasks.push(item);
-          save();
+          dbInsert(item);
           recordActivity();
           if (item.due && isGcalConnected()) gcalCreateEvent(item);
           render();
@@ -1825,7 +1881,7 @@
           if (!task) return;
           const wasUndone = !task.done;
           task.done = !task.done;
-          save();
+          dbUpdate(task);
 
           if (wasUndone) {
             const li = cb.closest('.task-item');
@@ -1852,15 +1908,21 @@
             li.style.opacity = '0';
             li.style.transform = 'translateX(30px) scale(.95)';
           }
-          setTimeout(() => { tasks = tasks.filter(t => t.id !== btn.dataset.id); save(); render(); }, 300);
+          setTimeout(() => {
+            const delId = btn.dataset.id;
+            dbDelete(delId);
+            tasks = tasks.filter(t => t.id !== delId);
+            render();
+          }, 300);
         });
       });
 
       document.querySelectorAll('.section-clear-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const sid = btn.dataset.section;
+          await dbDeleteWhere(t => t.sectionId === sid && t.done && getSubType(t.sectionId, t.subsectionId) === 'todo');
           tasks = tasks.filter(t => !(t.sectionId === sid && t.done && getSubType(t.sectionId, t.subsectionId) === 'todo'));
-          save(); render();
+          render();
         });
       });
 
@@ -1902,7 +1964,7 @@
       });
     }
 
-    render();
+    dbLoad();
   </script>
 </body>
 </html>
